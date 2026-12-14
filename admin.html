@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio admin — Ivy D. Ausejo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <header class="nav">
+    <a href="/" class="logo">Ivy D. Ausejo</a>
+    <span class="admin-badge">Admin</span>
+    <a href="/" class="btn btn-small btn-outline" style="margin-left:auto" target="_blank">View site ↗</a>
+    <button id="logout" class="btn btn-small" hidden>Log out</button>
+  </header>
+
+  <main class="admin-main">
+    <p id="setup-warning" class="notice notice-warn" hidden>Supabase isn't connected yet. Check config.js.</p>
+
+    <section id="login-view" class="panel narrow" hidden>
+      <h1>Log in</h1>
+      <p class="muted">Only you can make changes to your portfolio.</p>
+      <form id="login-form" class="form">
+        <label>Email <input type="email" id="login-email" required autocomplete="username"></label>
+        <label>Password <input type="password" id="login-password" required autocomplete="current-password"></label>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <div id="app-view" hidden>
+      <div id="status" class="notice" hidden></div>
+
+      <div class="admin-grid">
+        <section class="panel">
+          <h2>Profile photo</h2>
+          <img id="photo-preview" src="img/ivy-photo.jpg" alt="Current profile photo" class="photo-preview">
+          <label class="file-pick">Choose a new photo <input type="file" id="photo-input" accept="image/*"></label>
+          <p class="hint">A portrait (taller than wide) with your face near the top looks best.</p>
+        </section>
+        <section class="panel">
+          <h2>CV</h2>
+          <p class="muted">Current CV: <a id="cv-current" href="Ivy-Ausejo-CV.pdf" target="_blank">open</a></p>
+          <label class="file-pick">Upload a new CV (PDF) <input type="file" id="cv-input" accept="application/pdf"></label>
+          <p class="hint">Every "Download CV" button on your site will use the new file.</p>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2 id="form-title">Add a work sample</h2>
+        <form id="sample-form" class="form form-grid">
+          <label class="span-2">Title <input type="text" id="s-title" required maxlength="120" placeholder="e.g. Weekly inspection report"></label>
+          <label>Category
+            <input type="text" id="s-category" list="cat-list" required placeholder="Operations">
+            <datalist id="cat-list">
+              <option value="Operations"><option value="Safety"><option value="Digital Tools"><option value="Marketing"><option value="Virtual Assistance">
+            </datalist>
+          </label>
+          <label>Order on page <input type="number" id="s-order" value="100" min="0" step="1"></label>
+          <label class="span-2">Description <textarea id="s-desc" rows="3" maxlength="600" placeholder="What it is, what you did, and the result."></textarea></label>
+          <label class="span-2">File (image or PDF) <input type="file" id="s-file" accept="image/*,application/pdf"></label>
+          <label class="span-2">Link (optional, e.g. YouTube or Google Drive) <input type="url" id="s-link" placeholder="https://"></label>
+          <p class="hint span-2">Tip: for two categories, type both with a | between them, e.g. Safety|Operations. Smaller order numbers show first.</p>
+          <div class="span-2 actions">
+            <button class="btn" type="submit" id="s-save">Save sample</button>
+            <button class="btn btn-outline" type="button" id="s-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Your work samples</h2>
+        <div id="sample-list" class="sample-list"><p class="muted">Loading…</p></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
