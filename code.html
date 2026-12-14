@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code sample — Ivy Ausejo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="logo">Ivy Ausejo</a>
+    <nav><a href="index.html#tech">← Back to portfolio</a></nav>
+  </header>
+
+  <section class="section">
+    <h1 id="title" class="sample-title">Code sample</h1>
+    <p id="intro" class="sample-intro"></p>
+    <ul id="points" class="sample-points"></ul>
+    <p class="tags" id="tags"></p>
+    <p><a id="raw" href="#" target="_blank">Open the raw file</a></p>
+    <pre class="code-full"><code id="code" class="language-javascript">Loading…</code></pre>
+  </section>
+
+  <footer>© 2026 Ivy D. Ausejo</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>
+    // To add another sample: put the file in /samples and add an entry here.
+    const SAMPLES = {
+      "ocr": {
+        file: "samples/ocr.js",
+        title: "Screenshot-to-Data Reader",
+        intro: "Part of Hive Activ Hub. Staff can upload a screenshot of a membership table or paste an email, and this module turns it into structured rows ready to import. It runs entirely in the browser: no server, no API key, no cost.",
+        points: [
+          "Loads Tesseract.js only when it's first needed and reuses one OCR worker.",
+          "mergeWrapped() puts back together email addresses that the table split across two or three lines.",
+          "Uses regular expressions to recognise names, emails, Australian phone numbers, dates, prices and membership names.",
+          "Classifies email text as a pause, cancellation, upgrade, refund or enquiry, and pulls out the key details.",
+          "Outputs CSV, escaped correctly, that the importer can read."
+        ],
+        tags: "JavaScript · Tesseract.js · Regex · OCR"
+      },
+      "scans-parse": {
+        file: "samples/scans-parse.js",
+        title: "Morning Scans Parser",
+        intro: "Part of Hive Activ Hub. It reads the daily report layout that staff used to fill in by hand, from pasted Google Sheets data or CSV exports, and builds database rows and action items from it.",
+        points: [
+          "A small CSV parser written from scratch, with support for quoted fields and escaped quotes.",
+          "Matches inconsistent column headers (\"Client name\", \"Member name\" and so on) to one standard set.",
+          "Handles Excel serial dates, day/month order, and pause periods that run into the next year.",
+          "Gives each record a stable source key, so importing the same report twice never creates duplicates.",
+          "Sets a suggested next step and a priority for each action automatically (cancellations and refunds are High)."
+        ],
+        tags: "JavaScript · CSV parsing · Data cleaning · Supabase"
+      }
+    };
+
+    const key = new URLSearchParams(location.search).get("file");
+    const s = SAMPLES[key];
+    const $ = (id) => document.getElementById(id);
+
+    if (!s) {
+      $("title").textContent = "Sample not found";
+      $("code").textContent = "Go back to the projects list.";
+    } else {
+      document.title = s.title + " — Ivy Ausejo";
+      $("title").textContent = s.title;
+      $("intro").textContent = s.intro;
+      $("tags").textContent = s.tags;
+      $("raw").href = s.file;
+      s.points.forEach((p) => { const li = document.createElement("li"); li.textContent = p; $("points").appendChild(li); });
+      fetch(s.file)
+        .then((r) => { if (!r.ok) throw new Error(); return r.text(); })
+        .then((txt) => { $("code").textContent = txt; if (window.hljs) hljs.highlightElement($("code")); })
+        .catch(() => { $("code").textContent = "Couldn't load the code. If you opened this file directly, use Live Server or the live site instead."; });
+    }
+  </script>
+</body>
+</html>
